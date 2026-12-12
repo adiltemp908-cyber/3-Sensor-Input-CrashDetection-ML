@@ -1,0 +1,265 @@
+{
+  "source_revision": "42e1482d005c0e545379d6cfa4939486c9fe4249",
+  "base_training_clips": 137357,
+  "models": {
+    "xgboost": {
+      "validation": {
+        "threshold": 0.5477622151374817,
+        "events": 27032,
+        "crashes": 4116,
+        "unavailable_events": 0,
+        "precision": 0.9365421455938697,
+        "recall": 0.9501943634596696,
+        "average_precision": 0.9846765822834223,
+        "tp": 3911,
+        "tn": 22651,
+        "fp": 265,
+        "fn": 205
+      },
+      "test": {
+        "threshold": 0.5477622151374817,
+        "events": 24042,
+        "crashes": 4093,
+        "unavailable_events": 1,
+        "precision": 0.9300382043935053,
+        "recall": 0.9516247251404838,
+        "average_precision": 0.9861814071422297,
+        "tp": 3895,
+        "tn": 19655,
+        "fp": 293,
+        "fn": 198
+      }
+    },
+    "xgb_gru": {
+      "validation": {
+        "threshold": 0.5032573938369751,
+        "events": 27032,
+        "crashes": 4116,
+        "unavailable_events": 0,
+        "precision": 0.949963565703182,
+        "recall": 0.9501943634596696,
+        "average_precision": 0.987666424866369,
+        "tp": 3911,
+        "tn": 22710,
+        "fp": 206,
+        "fn": 205
+      },
+      "test": {
+        "threshold": 0.5032573938369751,
+        "events": 24042,
+        "crashes": 4093,
+        "unavailable_events": 1,
+        "precision": 0.950207468879668,
+        "recall": 0.9511360860004886,
+        "average_precision": 0.989658418721725,
+        "tp": 3893,
+        "tn": 19744,
+        "fp": 204,
+        "fn": 200
+      }
+    },
+    "impact_ensemble": {
+      "validation": {
+        "threshold": 0.6197174549102783,
+        "events": 27032,
+        "crashes": 4116,
+        "unavailable_events": 0,
+        "precision": 0.9539136795903438,
+        "recall": 0.9504373177842566,
+        "average_precision": 0.9884107716352561,
+        "tp": 3912,
+        "tn": 22727,
+        "fp": 189,
+        "fn": 204
+      },
+      "test": {
+        "threshold": 0.6197174549102783,
+        "events": 24042,
+        "crashes": 4093,
+        "unavailable_events": 1,
+        "precision": 0.9478684531059683,
+        "recall": 0.9506474468604935,
+        "average_precision": 0.9904906180234422,
+        "tp": 3891,
+        "tn": 19734,
+        "fp": 214,
+        "fn": 202
+      }
+    },
+    "sensor_fusion": {
+      "validation": {
+        "threshold": 0.500238761305809,
+        "events": 27032,
+        "crashes": 4116,
+        "unavailable_events": 0,
+        "precision": 0.9465150048402711,
+        "recall": 0.9501943634596696,
+        "average_precision": 0.9880073977881128,
+        "tp": 3911,
+        "tn": 22695,
+        "fp": 221,
+        "fn": 205
+      },
+      "test": {
+        "threshold": 0.500238761305809,
+        "events": 24042,
+        "crashes": 4093,
+        "unavailable_events": 1,
+        "precision": 0.9438935912938331,
+        "recall": 0.9535792817004642,
+        "average_precision": 0.9900838518651964,
+        "tp": 3903,
+        "tn": 19716,
+        "fp": 232,
+        "fn": 190
+      }
+    },
+    "stacked": {
+      "validation": {
+        "threshold": 0.5729341558204123,
+        "events": 27032,
+        "crashes": 4116,
+        "unavailable_events": 0,
+        "precision": 0.9543679843826257,
+        "recall": 0.9501943634596696,
+        "average_precision": 0.9887081494843075,
+        "tp": 3911,
+        "tn": 22729,
+        "fp": 187,
+        "fn": 205
+      },
+      "test": {
+        "threshold": 0.5729341558204123,
+        "events": 24042,
+        "crashes": 4093,
+        "unavailable_events": 1,
+        "precision": 0.9500609013398295,
+        "recall": 0.9528463229904716,
+        "average_precision": 0.9907436541674842,
+        "tp": 3900,
+        "tn": 19743,
+        "fp": 205,
+        "fn": 193
+      }
+    },
+    "spectral_stack": {
+      "validation": {
+        "threshold": 0.5210613937787539,
+        "events": 27032,
+        "crashes": 4116,
+        "unavailable_events": 0,
+        "precision": 0.9575402635431918,
+        "recall": 0.9533527696793003,
+        "average_precision": 0.990342976829127,
+        "tp": 3924,
+        "tn": 22742,
+        "fp": 174,
+        "fn": 192
+      },
+      "test": {
+        "threshold": 0.5210613937787539,
+        "events": 24042,
+        "crashes": 4093,
+        "unavailable_events": 1,
+        "precision": 0.9566065333983422,
+        "recall": 0.9587099926704129,
+        "average_precision": 0.9918385034782874,
+        "tp": 3924,
+        "tn": 19770,
+        "fp": 178,
+        "fn": 169
+      }
+    },
+    "feature_ensemble": {
+      "validation": {
+        "threshold": 0.5278685091402165,
+        "events": 27032,
+        "crashes": 4116,
+        "unavailable_events": 0,
+        "precision": 0.9575506221029519,
+        "recall": 0.9535957240038873,
+        "average_precision": 0.9906225046655204,
+        "tp": 3925,
+        "tn": 22742,
+        "fp": 174,
+        "fn": 191
+      },
+      "test": {
+        "threshold": 0.5278685091402165,
+        "events": 24042,
+        "crashes": 4093,
+        "unavailable_events": 1,
+        "precision": 0.9560975609756097,
+        "recall": 0.9577327143904226,
+        "average_precision": 0.9919173154743908,
+        "tp": 3920,
+        "tn": 19768,
+        "fp": 180,
+        "fn": 173
+      }
+    }
+  },
+  "paired_comparisons": {
+    "spectral_stack": {
+      "baseline": "stacked",
+      "interval_method": "20,000 class-stratified paired event bootstrap samples, seed 42. Intervals omit vehicle clustering and repeated benchmark use.",
+      "validation": {
+        "both_counts_lower": true,
+        "false_positives_removed": 36,
+        "false_positives_added": 23,
+        "missed_crashes_recovered": 45,
+        "previously_detected_crashes_missed": 32
+      },
+      "test": {
+        "both_counts_lower": true,
+        "false_positives_removed": 57,
+        "false_positives_added": 30,
+        "missed_crashes_recovered": 53,
+        "previously_detected_crashes_missed": 29,
+        "paired_95pct_gain_percentage_points": {
+          "precision": [
+            0.23285509123557147,
+            1.0836163868947095
+          ],
+          "recall": [
+            0.17102369899828976,
+            1.0261421939897386
+          ]
+        }
+      }
+    },
+    "feature_ensemble": {
+      "baseline": "spectral_stack",
+      "interval_method": "20,000 class-stratified paired event bootstrap samples, seed 42. Intervals omit vehicle clustering and repeated benchmark use.",
+      "validation": {
+        "both_counts_lower": false,
+        "false_positives_removed": 6,
+        "false_positives_added": 6,
+        "missed_crashes_recovered": 9,
+        "previously_detected_crashes_missed": 8
+      },
+      "test": {
+        "both_counts_lower": false,
+        "false_positives_removed": 8,
+        "false_positives_added": 10,
+        "missed_crashes_recovered": 5,
+        "previously_detected_crashes_missed": 9,
+        "paired_95pct_gain_percentage_points": {
+          "precision": [
+            -0.24360535931789995,
+            0.13932818598587107
+          ],
+          "recall": [
+            -0.2687515269973125,
+            0.07329587099926704
+          ]
+        }
+      }
+    }
+  },
+  "feature_ablation_standalone_validation_ap": {
+    "spectral": 0.9884026497423456,
+    "haar": 0.9846967692268835,
+    "coupling": 0.984125382262147
+  }
+}

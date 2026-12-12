@@ -4,6 +4,8 @@
 
 You can try the included CSV files immediately using a pretrained model. **No dataset download, model training, or GPU is needed for the demo.**
 
+**December 2026 benchmark update.** The six-model ensemble plus a spectral temporal convolutional network detected **3,924 of 4,093 crashes**, with **169 missed crashes and 178 false positives**. On the same test recordings, the six-model ensemble alone had 193 misses and 205 false positives. A later experiment adding wavelet and cross-axis features had 173 misses and 180 false positives. The spectral ensemble remains the best measured model for reducing both errors. The runnable demos below use the bundled histogram boosting and XGBoost checkpoints. [December results and paired comparisons](results/README.md#december-2026-ensemble-results)
+
 [Try a prediction](#1-download-the-project) · [CSV screenshots](#4-see-real-csv-predictions) · [All model results](#6-compare-all-the-models) · [Train the models](docs/training.md)
 
 ## What are the three inputs?
@@ -120,7 +122,7 @@ These screenshots were captured by uploading the included files and running the 
 
 ## 5. Try the validation-selected XGBoost model
 
-The simple demo uses histogram gradient boosting. A second included checkpoint lets you try **XGBoost**, the winner under the experiment's validation selection rule:
+The simple demo uses histogram gradient boosting. A second included checkpoint lets you try **XGBoost**, the validation winner among the eight original individual model families:
 
 ```bash
 python -m pip install "xgboost==3.0.5"
@@ -131,7 +133,7 @@ python scripts/predict_custom_csv.py --model models/xgboost --input examples/cra
 
 ## 6. Compare all the models
 
-All **eight trained families**, plus the untrained physical baseline, are shown below. The order is a learning path from simple rules through tree ensembles to sequence networks, not a strict computational-complexity ranking. More elaborate models do not automatically perform better.
+The table below covers the **eight individual model families** from October and the untrained physical baseline. The December experiments combined several of these models and added a network trained on short windows of motion and vibration. [December ensemble results](results/README.md#december-2026-ensemble-results)
 
 ### First, understand the numbers
 
@@ -157,7 +159,7 @@ All **eight trained families**, plus the untrained physical baseline, are shown 
 
 ![All models compared in beginner-to-advanced learning order](docs/images/model-results.png)
 
-**Which model won?** XGBoost was selected using **validation precision while meeting at least 95% validation recall**, with validation AP as the tiebreaker. It achieved 93.65% validation precision. The test set did not choose the winner. CNN–GRU has the highest observed test AP and recall; histogram gradient boosting has the highest observed test precision. These small differences do not prove one model is universally best. Random forest's test recall fell slightly below the 95% target.
+**October selection.** XGBoost achieved the highest validation precision (93.65%) among individual families meeting 95% validation recall, with validation AP as the tiebreaker. Within that comparison, CNN–GRU had the highest observed test AP and recall, and histogram gradient boosting had the highest observed test precision.
 
 **What data were used?** Every trained family used 137,357 usable training recordings. Validation contains 27,032 recordings. The retained test population contains 24,042 events, including 4,093 crashes and one non-crash with unusable sensors; AP and false-positive rate use the 24,041 usable inputs. All members of exact-input duplicate groups were excluded before training. Near misses count as non-crashes.
 
@@ -185,7 +187,7 @@ Do not fill missing sensors with invented zeros, use km/h as m/s, or upload unal
 
 Follow the [step-by-step training guide](docs/training.md) to obtain the dataset through its provider, prepare the audited splits, train models in learning order, compare results, and run your own checkpoints. The full dataset is approximately 7.74 GB to download; budget around 20 GB or more for data and generated outputs.
 
-The two inference bundles here are enough for the demo. Other model weights, training recordings and generated artifacts are deliberately omitted; their measured results and training code are included.
+The two inference bundles here support the demo. The training guide covers the original model families. The December ensemble experiments are documented with aggregate validation and test results.
 
 ## Find your way around
 

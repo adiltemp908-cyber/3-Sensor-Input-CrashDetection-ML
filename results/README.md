@@ -1,8 +1,30 @@
 # All measured model results
 
-Eight learned model families and one physical baseline, ordered from basic rules to tree ensembles and sequence networks. These are the completed October 2026 runs, not new training performed for repository publication. Source metrics and histories are preserved in [comparison.json](comparison.json); local absolute run paths were made relative.
+## December 2026 ensemble results
 
-## Validation selection
+Adding a spectral temporal convolutional network to the six-model ensemble reduced **both** test error counts. It caught **24 more crashes** on balance and produced **27 fewer false positives**. Relative to the original XGBoost model, the reductions were **29 missed crashes and 115 false positives**.
+
+| Model | Test precision | Test recall | Test AP | Missed crashes | False positives |
+|---|---:|---:|---:|---:|---:|
+| Original XGBoost | 93.00% | 95.16% | 98.62% | 198 | 293 |
+| Equal-weight XGBoost + CNN–GRU | 95.02% | 95.11% | 98.97% | 200 | 204 |
+| Impact-feature XGBoost + GRU + Transformer | 94.79% | 95.06% | 99.05% | 202 | 214 |
+| XGBoost on sensor and neural features, blended with XGBoost + GRU | 94.39% | 95.36% | 99.01% | 190 | 232 |
+| Six-model logistic ensemble | 95.01% | 95.28% | 99.07% | 193 | 205 |
+| **Six-model ensemble + spectral network** | **95.66%** | **95.87%** | 99.18% | **169** | **178** |
+| Spectral ensemble + wavelet and cross-axis models | 95.61% | 95.77% | 99.19% | 173 | 180 |
+
+All rows use the same 24,042 eligible test recordings, including 4,093 crashes. One non-crash had unusable sensors. The six-model ensemble combines the original XGBoost, impact-feature XGBoost, CatBoost, CNN–GRU, CNN–Transformer and InceptionTime. The base models used the same 137,357 training clips. The ensemble also fitted its logistic coefficients using five folds of the 27,032 validation clips, with each validation clip scored out of fold.
+
+**Spectral network.** The network reads 79 motion and frequency features in each of 64 windows. Validation selected epoch 11 of 18, then a 45% network and 55% ensemble blend in log-odds space. The weight and decision threshold (0.521061) were frozen before test scoring. Validation misses fell from 205 to 192 and false positives from 187 to 174. On test, the paired 95% intervals for the gains were +0.23 to +1.08 percentage points in precision and +0.17 to +1.03 in recall. These event-bootstrap intervals hold the observed class mix fixed. They omit vehicle clustering and the effects of repeated use of this benchmark.
+
+**Feature extraction follow-up.** With the same network, input shape, training clips, seed and 18-epoch budget, standalone validation AP was 98.84% for the spectral features, 98.47% for Haar wavelets and 98.41% for cross-axis motion features. Adding both alternatives to the spectral ensemble recovered one validation crash at the same false-positive count. On test, the frozen challenger missed **four more crashes** and produced **two more false positives**. Its slightly higher AP describes ranking across thresholds. The spectral ensemble performed better on both error counts at the chosen thresholds. [Machine-readable December results](ensemble-results.json)
+
+## October 2026 individual models
+
+Eight learned model families and one physical baseline were compared in October. The original metrics and training histories are preserved in [comparison.json](comparison.json).
+
+### October validation selection
 
 **Selected: XGBoost.** The rule first requires at least 95% validation recall, then maximizes validation precision, with validation AP as tiebreaker. No test metric participates in this selection.
 
@@ -18,7 +40,7 @@ Eight learned model families and one physical baseline, ordered from basic rules
 | CNN–GRU | 98.42% | 95.02% | 93.10% | 0.247059569 |
 | CNN–Transformer | 98.38% | 95.17% | 92.95% | 0.613132238 |
 
-## Test results
+### October test results
 
 | Model | AP | ROC AUC | Recall | Precision | False-positive rate | TP | FN | FP | TN |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
